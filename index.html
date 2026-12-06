@@ -140,6 +140,7 @@
         <span>Quest<small>Quest 2 · 3 · 3S · v2.2 · 251 MB</small></span>
       </a>
     </div>
+    <p id="dlnote" style="margin:14px auto 0;max-width:640px;font-size:14px;opacity:.75">One click = one download (it can take a few seconds to start). Downloaded DANTASY before? Delete the old <b>DANTASY.zip</b> and <b>DANTASY</b> folder first, otherwise your browser names the new one <b>DANTASY (1)</b>.</p>
     <a class="scroll" href="#about" aria-label="Scroll down">⌄</a>
   </header>
 
@@ -248,6 +249,31 @@
   <footer>DANTASY · made by Matthew · the mountain is watching</footer>
 </main>
 
+<script>
+// one click = one download. GitHub takes a few seconds to start a download and the page shows nothing meanwhile,
+// so people clicked again and got DANTASY (1), (2), (3)... Now a second click on the same file is ignored for a minute.
+(function () {
+  const started = {};
+  const tip = document.createElement("div");
+  tip.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#14102a;color:#fff;border:1px solid #8a5cff;border-radius:12px;padding:12px 18px;font:15px system-ui,sans-serif;z-index:9999;box-shadow:0 0 24px #8a5cff88;display:none;max-width:90vw;text-align:center";
+  document.body.appendChild(tip);
+  let hide;
+  function say(t) { tip.textContent = t; tip.style.display = "block"; clearTimeout(hide); hide = setTimeout(() => tip.style.display = "none", 6000); }
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href*='/releases/']");
+    if (!a) return;
+    const file = a.href.split("/").pop();
+    const now = Date.now();
+    if (started[a.href] && now - started[a.href] < 60000) {
+      e.preventDefault();
+      say("Already downloading " + file + ". Check your browser's downloads (top right). No need to click again!");
+      return;
+    }
+    started[a.href] = now;
+    say("Downloading " + file + "... it can take a few seconds to start. Only click once!");
+  }, true);
+})();
+</script>
 <script>
 // Older Versions: fill from GitHub so every release (except the newest) is listed automatically
 fetch("https://api.github.com/repos/matvieikostov-arch/matvieikostov-arch.github.io/releases?per_page=100")
