@@ -99,6 +99,17 @@
   .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s, transform .9s; }
   .reveal.on { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  /* ---------- archive ---------- */
+  .archive { display: flex; flex-direction: column; gap: 10px; }
+  .arow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 14px 20px; border: 1px solid rgba(255,122,0,.35);
+    border-radius: 12px; background: rgba(255,100,0,.05); }
+  .aver { font-weight: 800; font-size: 20px; color: #fff4e6; min-width: 60px; text-shadow: 0 0 10px var(--o); }
+  .adate { color: var(--o2); font-size: 14px; letter-spacing: .1em; min-width: 100px; }
+  .alinks { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+  .alinks a { color: #fff; text-decoration: none; font-size: 14px; padding: 8px 14px; border: 1px solid var(--o); border-radius: 8px;
+    background: rgba(255,100,0,.08); transition: background .2s, box-shadow .2s; }
+  .alinks a:hover { background: rgba(255,110,0,.3); box-shadow: 0 0 14px var(--o); }
+  .anote { text-align: center; color: var(--o2); opacity: .8; font-size: 14px; margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -114,19 +125,19 @@
     <div class="btns">
       <a class="btn" href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/latest/download/DANTASY.zip">
         <svg viewBox="0 0 24 24"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
-        <span>Windows<small>v1.4 · 232 MB</small></span>
+        <span>Windows<small>v1.5 · 232 MB</small></span>
       </a>
       <a class="btn" href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/latest/download/DANTASY_Mac.zip">
         <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.4-.9-2.4-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.5z"/></svg>
-        <span>Mac<small>v1.4 · 243 MB</small></span>
+        <span>Mac<small>v1.5 · 243 MB</small></span>
       </a>
       <a class="btn" href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/latest/download/DANTASY_VR.zip">
         <svg viewBox="0 0 24 24"><path d="M3 7h18a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-5l-2-3h-4l-2 3H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm4 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm10 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
-        <span>VR<small>PC VR · v1.4 · 232 MB</small></span>
+        <span>VR<small>PC VR · v1.5 · 232 MB</small></span>
       </a>
       <a class="btn" href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/latest/download/DANTASY_Quest.apk">
         <svg viewBox="0 0 24 24"><path d="M3 7h18a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-5l-2-3h-4l-2 3H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/></svg>
-        <span>Quest<small>Quest 2 · 3 · 3S · v1.4 · 246 MB</small></span>
+        <span>Quest<small>Quest 2 · 3 · 3S · v1.5 · 246 MB</small></span>
       </a>
     </div>
     <a class="scroll" href="#about" aria-label="Scroll down">⌄</a>
@@ -136,7 +147,7 @@
     <h2>The Story</h2>
     <div class="panel">
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-      <p><b>DANTASY</b> is a dark fantasy adventure set beneath a stormy purple sky in the walled village of <b>Murkhollow</b>. Above the rooftops towers a mountain that is <b>alive</b>, and one enormous, unblinking <b>green eye</b> watches every move the villagers make. You are <b>Matthew</b>, and with the help of a crooked old goblin named <b>Grizzle</b> and the eccentric wizard <b>Zalthor</b>, you set out to do what nobody has ever dared: hunt down the <b>Eye of the Mountain</b>.</p>
+      <p><b>DANTASY</b> is a dark fantasy adventure set beneath a stormy purple sky in the walled village of <b>Murkhollow</b>. Above the rooftops towers a mountain that is <b>alive</b>, and one enormous, unblinking <b>green eye</b> watches every move the villagers make. You are the hero (boy or girl, your choice), and the whole village knows your name. With the help of a crooked old goblin named <b>Grizzle</b> and the eccentric wizard <b>Zalthor</b>, you set out to do what nobody has ever dared: hunt down the <b>Eye of the Mountain</b>.</p>
       <p>Gather glowing mushrooms by moonlight, brew potions in bubbling cauldrons, and face a blazing <b>Sun</b> that falls from the sky. Then step through a swirling portal into a twisting <b>hedge maze</b> where your map goes dark and only you can lead the way — and climb to <b>Skyhold</b>, a hidden village perched on a snowy peak above misty lakes and endless mountains. Every villager has something to say, every corner hides a secret, and the night is never quite as quiet as it looks.</p>
     </div>
   </section>
@@ -148,11 +159,12 @@
       <div class="card"><div class="ic">🧙</div><h3>Odd Friends</h3><p>A goblin, a wizard and a village full of chatty, strange folk.</p></div>
       <div class="card"><div class="ic">🌀</div><h3>New Worlds</h3><p>Portals, a maze of living hedges and a village above the clouds.</p></div>
       <div class="card"><div class="ic">🎵</div><h3>Your Music</h3><p>Play your own songs while you explore, with fades, shuffle and more.</p></div>
-      <div class="card"><div class="ic">🧒</div><h3>Your Hero</h3><p>NEW in v1.4! Play as a boy or a girl, with your own voice. Everyone in the story calls you by your username.</p></div>
-      <div class="card"><div class="ic">🎥</div><h3>F5 Camera + Move the UI</h3><p>NEW in v1.4! F5 switches between first person and third person (behind or in front). F6 lets you drag and resize every part of the HUD.</p></div>
-      <div class="card"><div class="ic">✋</div><h3>Hand Tracking</h3><p>NEW in v1.4! On Quest, put the controllers down and play with your real hands. Pinch to click and push off the ground to move.</p></div>
-      <div class="card"><div class="ic">🥽</div><h3>VR Cross-Play</h3><p>NEW in v1.4! PC and VR players see each other online. VR players show real head and hands, and with hand movement on they float with no legs. Names and titles show over every head.</p></div>
-      <div class="card"><div class="ic">⌨️</div><h3>VR Fixed + Keyboard</h3><p>NEW in v1.4! VR and Quest start properly now, with an on-screen keyboard for logins and room codes. Plus a free slingshot for the target range.</p></div>
+      <div class="card"><div class="ic">🏅</div><h3>Badge Stacks</h3><p>NEW in v1.5! Players can wear lots of badges at once (Owner, Friend, VIP...) side by side under their name. Plus an archive of every older version below.</p></div>
+      <div class="card"><div class="ic">🧒</div><h3>Your Hero</h3><p>Since v1.4! Play as a boy or a girl, with your own voice. Everyone in the story calls you by your username.</p></div>
+      <div class="card"><div class="ic">🎥</div><h3>F5 Camera + Move the UI</h3><p>Since v1.4! F5 switches between first person and third person (behind or in front). F6 lets you drag and resize every part of the HUD.</p></div>
+      <div class="card"><div class="ic">✋</div><h3>Hand Tracking</h3><p>Since v1.4! On Quest, put the controllers down and play with your real hands. Pinch to click and push off the ground to move.</p></div>
+      <div class="card"><div class="ic">🥽</div><h3>VR Cross-Play</h3><p>Since v1.4! PC and VR players see each other online. VR players show real head and hands, and with hand movement on they float with no legs. Names and titles show over every head.</p></div>
+      <div class="card"><div class="ic">⌨️</div><h3>VR Fixed + Keyboard</h3><p>Since v1.4! VR and Quest start properly now, with an on-screen keyboard for logins and room codes. Plus a free slingshot for the target range.</p></div>
       <div class="card"><div class="ic">🚩</div><h3>Checkpoints &amp; Travel</h3><p>Since v1.3! Glowing banners save your progress. Teleport to your last checkpoint, your quests and every place you've found from Settings → Travel.</p></div>
       <div class="card"><div class="ic">⚡</div><h3>Faster Joining</h3><p>Since v1.3! Multiplayer rooms open in seconds. No more waiting on "finding a world".</p></div>
       <div class="card"><div class="ic">🌐</div><h3>Multiplayer World</h3><p>Since v1.2! Meet friends in a village with a PvP arena, tic-tac-toe, a tower race and a target range. Private rooms and a friends list.</p></div>
@@ -190,9 +202,22 @@
           <li>Connect your headset (Quest Link / Air Link or SteamVR).</li>
           <li>Run <b>DANTASY VR.exe</b>.</li>
           <li><b>Quest 2 / 3 / 3S (no PC needed):</b> download <b>DANTASY_Quest.apk</b>, turn on Developer Mode in the Meta Horizon app, then install it with SideQuest (drag the APK in). On the headset: App Library → Unknown Sources → DANTASY VR.</li>
+          <li><b>Updating on Quest:</b> just install the new APK the same way. It <b>replaces</b> the old version (no second copy), and your save stays. You can delete the downloaded APK file afterwards.</li>
           <li>Push off the ground with your hands to move (or use the left stick) · right stick turn · trigger attack · grip interact · A jump · left ≡ button cycles hotbar · look down for the hotbar with Settings &amp; Map</li>
         </ol>
       </div>
+    </div>
+  </section>
+
+  <section id="archive" class="reveal">
+    <h2>Older Versions</h2>
+    <p class="anote">Want an older DANTASY? Every past version is still here.</p>
+    <div class="archive" id="archiveList">
+      <div class="arow"><span class="aver">v1.4</span><span class="adate">2026-12-06</span><span class="alinks"><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.4/DANTASY.zip">Windows</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.4/DANTASY_Mac.zip">Mac</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.4/DANTASY_VR.zip">PC VR</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.4/DANTASY_Quest.apk">Quest</a></span></div>
+      <div class="arow"><span class="aver">v1.3</span><span class="adate">2026-12-05</span><span class="alinks"><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.3/DANTASY.zip">Windows</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.3/DANTASY_Mac.zip">Mac</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.3/DANTASY_VR.zip">PC VR</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.3/DANTASY_Quest.apk">Quest</a></span></div>
+      <div class="arow"><span class="aver">v1.2</span><span class="adate">2026-12-05</span><span class="alinks"><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.2/DANTASY.zip">Windows</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.2/DANTASY_Mac.zip">Mac</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.2/DANTASY_VR.zip">PC VR</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.2/DANTASY_Quest.apk">Quest</a></span></div>
+      <div class="arow"><span class="aver">v1.1</span><span class="adate">2026-12-05</span><span class="alinks"><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.1/DANTASY.zip">Windows</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.1/DANTASY_Mac.zip">Mac</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.1/DANTASY_VR.zip">PC VR</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1.1/DANTASY_Quest.apk">Quest</a></span></div>
+      <div class="arow"><span class="aver">v1</span><span class="adate">2026-12-04</span><span class="alinks"><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1/DANTASY.zip">Windows</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1/DANTASY_Mac.zip">Mac</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1/DANTASY_VR.zip">PC VR</a><a href="https://github.com/matvieikostov-arch/matvieikostov-arch.github.io/releases/download/v1/DANTASY_Quest.apk">Quest</a></span></div>
     </div>
   </section>
 
@@ -210,6 +235,27 @@
 </main>
 
 <script>
+// Older Versions: fill from GitHub so every release (except the newest) is listed automatically
+fetch("https://api.github.com/repos/matvieikostov-arch/matvieikostov-arch.github.io/releases?per_page=100")
+  .then(r => r.ok ? r.json() : null).then(list => {
+    if (!list) return;
+    const rel = list.filter(r => !r.draft && !r.prerelease);
+    if (rel.length < 2) return;
+    const names = { "DANTASY.zip": "Windows", "DANTASY_Mac.zip": "Mac", "DANTASY_VR.zip": "PC VR", "DANTASY_Quest.apk": "Quest" };
+    const box = document.getElementById("archiveList"); box.innerHTML = "";
+    rel.slice(1).forEach(r => {
+      const row = document.createElement("div"); row.className = "arow";
+      const v = document.createElement("span"); v.className = "aver"; v.textContent = r.tag_name;
+      const d = document.createElement("span"); d.className = "adate"; d.textContent = (r.published_at || "").slice(0, 10);
+      const l = document.createElement("span"); l.className = "alinks";
+      r.assets.filter(a => names[a.name]).forEach(a => {
+        const link = document.createElement("a"); link.href = a.browser_download_url;
+        link.textContent = names[a.name] + " · " + Math.round(a.size / 1048576) + " MB"; l.appendChild(link);
+      });
+      row.append(v, d, l); box.appendChild(row);
+    });
+  }).catch(() => {});
+
   // floating neon embers that drift up and swirl away from your mouse
   const c = document.getElementById('embers'), x = c.getContext('2d');
   let W, H, mouse = { x: -999, y: -999 };
